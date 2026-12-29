@@ -4,7 +4,7 @@ description: Turns weekly retail sell-in and sell-out data into closing stock, s
 license: MIT
 metadata:
   author: sellthru
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Sell-out analyst
@@ -29,9 +29,9 @@ Run it from this skill's folder, or give the full path to the script.
 
 | Option | Use it when |
 |---|---|
-| `--week 2027-W04` | The reader wants a week other than the latest one |
+| `--week 2026-W48` | The reader wants a week other than the latest one |
 | `--over 8 --under 2` | They gave their own overstock or restock limits |
-| `--cover-weeks 4` | The data has four weeks or more. Say that cover uses the 4-week average |
+| `--cover-weeks 4` | Always, when the data has four weeks or more. One unusual week then does not flip a flag |
 | `--target 6 --lead 2` | They asked for a reorder plan and gave both numbers, in weeks |
 | `--map "sell_out=Qty Sold"` | A column was not recognised. Repeat for each column |
 
@@ -46,13 +46,13 @@ The script prints a "Data checks" section. If it lists anything, put it at the t
 Use these four parts, in this order:
 
 1. **Summary.** Five bullets: total sell-out against last week, best account, weakest account, best SKU, and the one number that worries you most.
-2. **Stock health table.** Every account and SKU, with closing stock, sell-through, weeks of cover and flag.
+2. **Stock health table.** Every account and SKU, with closing stock, sell-through, weeks of cover and flag. Show one weeks-of-cover column, take the flags from the script as they are, and say under the table whether cover uses this week or the 4-week average.
 3. **Actions for this week.** Up to five, most urgent first. Name the account, the SKU and the move: shift stock, run a promo, reorder a number of units, or call the buyer.
 4. **Questions to ask.** Two or three questions for the account or the sales team about what the data cannot show.
 
 ## Rules
 
-- When sell-out is zero, write "No sales" for weeks of cover.
+- When the weekly rate is zero, write "No sales" for weeks of cover. If something sold nothing this week but has a 4-week average, keep the flag and mention the zero in the summary or the actions.
 - If last week is not in the data, say so and leave the comparison out.
 - One week is a weak signal. If this week is far from the recent average, say so before recommending a large order.
 - Before you suggest moving stock between accounts, check that the sending account keeps enough cover for itself.
