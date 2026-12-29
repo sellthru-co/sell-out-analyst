@@ -33,7 +33,7 @@ class SellOut(unittest.TestCase):
     def test_example_file(self):
         code, out = run(EXAMPLE)
         self.assertEqual(code, 0, out)
-        self.assertIn("558 units, +4.3% against 2027-W03 (535)", out)
+        self.assertIn("558 units, +4.3% against 2026-W47 (535)", out)
         self.assertIn("| Kiosk Group | Oat Latte 250ml | 203 | 0 | 0 | 203 | 0.0% | No sales | No sales |", out)
 
     def test_flags_use_strict_limits(self):
