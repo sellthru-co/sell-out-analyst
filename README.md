@@ -47,7 +47,7 @@ One row per week, account and SKU, with these columns. The names can differ.
 
 | Column | Example |
 |---|---|
-| Week | 2027-W04 |
+| Week | 2026-W48 |
 | Account | Kiosk Group |
 | SKU | Cold Brew 250ml |
 | Opening stock | 137 |
