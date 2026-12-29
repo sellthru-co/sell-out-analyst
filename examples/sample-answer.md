@@ -8,7 +8,7 @@ This is the kind of answer the skill is written to produce from [`weekly-sell-ou
 
 **Data checks:** no problems found. Opening stock matches the previous week's closing stock on every line.
 
-## Summary, week 4 of 2027
+## Summary, 2026-W48
 
 - Sell-out was 558 units, up 4.3% on last week (535).
 - Best account: Northside Grocers, 259 units, up 9.7%.
